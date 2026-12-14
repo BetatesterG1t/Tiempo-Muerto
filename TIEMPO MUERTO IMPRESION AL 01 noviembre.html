@@ -471,7 +471,8 @@ function pintarFicha() {
 
   const ranking = rankingConceptos(meses);
   const top = ranking[0];
-  const veces = mejorH > 0.05 ? fmt(peorH / mejorH, 1) : "";
+  const brecha = fmt(peorH - mejorH) + " h";
+  const frente = `${listaNatural(peores.map((m) => m.nombre))} frente a ${listaNatural(mejores.map((m) => m.nombre))}${mejorH > 0.05 ? "" : " en cero"}`;
   let datos;
   if (state.mes === "all") {
     const mayorMes = D.meses.slice().sort((a, b) => b.total_horas - a.total_horas)[0];
@@ -485,14 +486,14 @@ function pintarFicha() {
         ["Concepto que más pesa", top.nombre, `${fmt(top.h)} h · ${pct(top.h, total)}`],
         ["Semana más alta", "Semana " + (semanaAltaAnio.i + 1), `${fmt(semanaAltaAnio.v)} h`],
         ["Hojas de máquina", `${semanasHoja(D.meses[0])} semanas`, `${fmt(D.meses[0].detalle.horas_detalle)} h en las hojas`],
-        ["Brecha peor y mejor", veces ? `${veces} veces` : fmt(peorH - mejorH) + " h", `${listaNatural(peores.map((m) => m.nombre))} frente a ${listaNatural(mejores.map((m) => m.nombre))}${veces ? "" : " en cero"}`]
+        ["Brecha peor y mejor", brecha, frente]
       ]
       : [
         ["Horas del año", fmt(total), `${fmt(total / 8, 1)} jornadas de 8 h`],
         ["Concepto que más pesa", top.nombre, `${fmt(top.h)} h · ${pct(top.h, total)}`],
         ["Mes con más horas", mayorMes.nombre, `${fmt(mayorMes.total_horas)} h`],
         ["Mes cerrado con menos", menorMes.nombre, `${fmt(menorMes.total_horas)} h`],
-        ["Brecha peor y mejor", veces ? `${veces} veces` : fmt(peorH - mejorH) + " h", `${listaNatural(peores.map((m) => m.nombre))} frente a ${listaNatural(mejores.map((m) => m.nombre))}${veces ? "" : " en cero"}`]
+        ["Brecha peor y mejor", brecha, frente]
       ];
   } else {
     const mes = meses[0];
@@ -504,7 +505,7 @@ function pintarFicha() {
       completo(mes)
         ? ["Hojas de máquina", mes.parcial ? `${semanasHoja(mes)} semanas` : "Mes completo", `${fmt(mes.detalle.horas_detalle)} h en las ${semanasHoja(mes)} semanas`]
         : ["Semana con máquinas", mes.detalle.etiqueta, `${fmt(mes.detalle.horas_oficiales_semana)} h`],
-      ["Brecha peor y mejor", veces ? `${veces} veces` : fmt(peorH - mejorH) + " h", `${listaNatural(peores.map((m) => m.nombre))} frente a ${listaNatural(mejores.map((m) => m.nombre))}${veces ? "" : " en cero"}`]
+      ["Brecha peor y mejor", brecha, frente]
     ];
   }
   document.getElementById("ficha-datos").innerHTML = datos.map(([lbl, num, hint]) =>
